@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const order_controller_1 = require("../controllers/order.controller");
+const archive_controller_1 = require("../controllers/archive.controller");
+const analytics_controller_1 = require("../controllers/analytics.controller");
+const validate_1 = require("../middleware/validate");
+const order_validator_1 = require("../validators/order.validator");
+const router = (0, express_1.Router)();
+router.post('/orders', (0, validate_1.validateRequest)(order_validator_1.createOrderSchema), order_controller_1.createOrder);
+router.get('/orders', (0, validate_1.validateRequest)(order_validator_1.getOrdersSchema), order_controller_1.getOrders);
+router.patch('/orders/:id/status', (0, validate_1.validateRequest)(order_validator_1.updateOrderStatusSchema), order_controller_1.updateOrderStatus);
+router.post('/archive-old-orders', archive_controller_1.archiveOldOrders);
+router.get('/analytics/orders-per-day', analytics_controller_1.getOrdersPerDay);
+router.get('/analytics/revenue-per-store', analytics_controller_1.getRevenuePerStore);
+router.get('/analytics/top-items', analytics_controller_1.getTopItems);
+exports.default = router;

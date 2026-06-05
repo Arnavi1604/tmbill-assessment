@@ -44,6 +44,8 @@ export default function Home() {
     };
   }, [selectedStoreId]);
 
+
+
   return (
     <main className="app-container">
       <header className="app-header">
@@ -63,6 +65,7 @@ export default function Home() {
             </span>
           )}
         </div>
+
       </header>
 
       <div className="control-bar">
