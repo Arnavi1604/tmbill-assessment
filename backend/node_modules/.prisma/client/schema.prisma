@@ -1,0 +1,46 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum OrderStatus {
+  PLACED
+  PREPARING
+  COMPLETED
+}
+
+model Order {
+  id           String      @id @default(uuid())
+  store_id     String
+  total_amount Float
+  status       OrderStatus
+  created_at   DateTime    @default(now())
+  items        OrderItem[]
+
+  @@index([store_id])
+  @@index([created_at])
+}
+
+model OrderItem {
+  id       String @id @default(uuid())
+  order_id String
+  item_id  String
+  qty      Int
+  order    Order  @relation(fields: [order_id], references: [id], onDelete: Cascade)
+}
+
+model OrderArchive {
+  id           String      @id
+  store_id     String
+  total_amount Float
+  status       OrderStatus
+  created_at   DateTime
+  items        String
+
+  @@index([store_id])
+  @@index([created_at])
+}

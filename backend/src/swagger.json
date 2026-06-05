@@ -1,0 +1,138 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Multi-Store Order Management System API",
+    "version": "1.0.0",
+    "description": "API documentation for the Multi-Store Order Management System"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Development Server"
+    }
+  ],
+  "paths": {
+    "/api/orders": {
+      "post": {
+        "summary": "Create a new order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["store_id", "items"],
+                "properties": {
+                  "store_id": { "type": "string" },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["item_id", "qty"],
+                      "properties": {
+                        "item_id": { "type": "string" },
+                        "qty": { "type": "integer" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" }
+        }
+      },
+      "get": {
+        "summary": "Get orders by store (with pagination)",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/api/orders/{id}/status": {
+      "patch": {
+        "summary": "Update order status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": ["PLACED", "PREPARING", "COMPLETED"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/api/archive-old-orders": {
+      "post": {
+        "summary": "Move orders older than 30 days to the archive table",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/api/analytics/orders-per-day": {
+      "get": {
+        "summary": "Get daily order counts (active + archived)",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/api/analytics/revenue-per-store": {
+      "get": {
+        "summary": "Get cumulative revenue grouped by store",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/api/analytics/top-items": {
+      "get": {
+        "summary": "Get top 5 selling items by quantity",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    }
+  }
+}
